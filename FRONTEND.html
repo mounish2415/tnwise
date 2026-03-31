@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Smart ATM</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="atm-machine">
+
+  <div class="screen" id="screen">
+
+    <!-- WELCOME -->
+    <div id="welcome">
+      <h1>🏦 SMART ATM</h1>
+      <p>Insert Card (Click to Start)</p>
+      <button onclick="show('login')">Start</button>
+    </div>
+
+    <!-- LOGIN -->
+    <div id="login" class="hidden">
+      <h2>Enter PIN</h2>
+      <input type="password" id="pin" placeholder="****">
+      <button onclick="login()">Enter</button>
+    </div>
+
+    <!-- MENU -->
+    <div id="menu" class="hidden">
+      <h2>Main Menu</h2>
+      <button onclick="getBalance()">Balance</button>
+      <button onclick="show('withdraw')">Withdraw</button>
+      <button onclick="show('deposit')">Deposit</button>
+      <button onclick="getStatement()">Statement</button>
+    </div>
+
+    <!-- WITHDRAW -->
+    <div id="withdraw" class="hidden">
+      <h2>Withdraw Cash</h2>
+      <input id="withdrawAmount" placeholder="Enter amount">
+      <button onclick="withdraw()">Confirm</button>
+    </div>
+
+    <!-- DEPOSIT -->
+    <div id="deposit" class="hidden">
+      <h2>Deposit Money</h2>
+      <input id="depositAmount" placeholder="Enter amount">
+      <button onclick="deposit()">Confirm</button>
+    </div>
+
+    <!-- RESULT -->
+    <div id="result" class="hidden">
+      <h2 id="message"></h2>
+      <button onclick="backMenu()">Back</button>
+    </div>
+
+  </div>
+
+  <!-- CASH SLOT -->
+  <div class="cash-slot">
+    💸 CASH DISPENSER
+    <div id="cash" class="hidden">💵💵💵</div>
+  </div>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
